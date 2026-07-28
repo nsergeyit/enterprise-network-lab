@@ -2,12 +2,13 @@
 
 ## VLAN Plan
 
-| VLAN ID | Name | Purpose |
-|---|---|---|
-| 10 | Management | Network administration |
-| 20 | Users | User devices |
-| 30 | Servers | Server systems |
-| 40 | Raspberry Pi | Raspberry Pi and Docker services |
+| VLAN | Name | Purpose |
+|------|------|---------|
+| 10 | Management | Administration |
+| 20 | Users | PCs and laptops |
+| 30 | IoT | Smart devices |
+| 40 | Servers | Raspberry Pi, Windows Server, Proxmox |
+| 999 | Parking | Unused switch ports |
 
 ## Tagged Ports
 
