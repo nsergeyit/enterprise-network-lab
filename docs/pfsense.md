@@ -2,11 +2,11 @@
 
 ## Purpose
 
-## Lab Hardware
+## Lab Information
 
-## Prerequisites
+## Hardware
 
-## Network Diagram
+## Network
 
 ## Installation
 
@@ -22,12 +22,8 @@
 
 ## Firewall Rules
 
-## NAT
-
 ## Backup
-
-## Maintenance
 
 ## Troubleshooting
 
-## Lessons Learned
+## Notes
