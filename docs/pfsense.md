@@ -2,25 +2,25 @@
 
 ## Purpose
 
-## Lab Information
-
 ## Hardware
 
-## Network
+## Network Design
 
 ## Installation
 
-## Initial Configuration
+## Initial Setup Wizard
 
-## Interfaces
+## Interface Configuration
 
-## VLANs
+## VLAN Configuration
 
-## DHCP
+## DHCP Configuration
 
-## DNS
+## DNS Configuration
 
 ## Firewall Rules
+
+## NAT Configuration
 
 ## Backup
 
