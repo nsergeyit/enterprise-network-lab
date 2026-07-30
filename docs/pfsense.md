@@ -17,12 +17,15 @@ Responsibilities:
 | Item | Value |
 |------|-------|
 | Hostname | fw01 |
+| Domain | lab.home |
 | Device | Fanless Mini PC |
-| CPU | Intel Celeron J6412 |
+| CPU | Intel Celeron J6413 |
 | Memory | 8 GB RAM |
 | Storage | 128 GB SSD |
 | Network Interfaces | 6 × Intel i226-V 2.5 GbE |
 | Software | pfSense CE 2.8.1 |
+| WAN Connection | DHCP from ISP Router |
+| LAN Address | 10.0.10.1/24 |
 
 ## Network Design
 
