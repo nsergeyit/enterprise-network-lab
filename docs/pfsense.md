@@ -26,8 +26,42 @@ Responsibilities:
 
 ## Network Design
 
+### Topology
+
+Internet
+│
+ISP Router
+│
+fw01 (pfSense)
+│
+sw01 (TP-Link TL-SG108PE)
+│
+├── VLAN 10 - Management
+├── VLAN 20 - Users
+├── VLAN 30 - IoT
+└── VLAN 40 - Servers
+
+### Addressing Plan
+
+| VLAN | Name | Network | Gateway |
+|------|------|---------|---------|
+| 10 | Management | 10.0.10.0/24 | 10.0.10.1 |
+| 20 | Users | 10.0.20.0/24 | 10.0.20.1 |
+| 30 | IoT | 10.0.30.0/24 | 10.0.30.1 |
+| 40 | Servers | 10.0.40.0/24 | 10.0.40.1 |
+
 ## Installation
 
+### Software
+
+- pfSense CE 2.8.1
+
+### Installation Method
+
+- Fresh installation
+- Factory default configuration
+- Initial Setup Wizard
+  
 ## Initial Setup Wizard
 ### General Settings
 
@@ -86,6 +120,11 @@ The ISP router assigns an IP address to the pfSense WAN interface using DHCP. Th
 
 Reason:
 The WAN interface is connected to an upstream home router that uses a private IP address.
+
+### LAN Configuration
+
+LAN Address: 10.0.10.1/24
+
 ## Interface Configuration
 
 ## VLAN Configuration
