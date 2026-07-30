@@ -11,7 +11,6 @@ Responsibilities:
 - Perform Network Address Translation (NAT)
 - Support VPN access
 - Act as the default gateway for all internal networks
-## Hardware
 
 ## Hardware
 
@@ -55,10 +54,38 @@ Changed from the default during setup.
 
 ### WAN Configuration
 
-Configuration Type: DHCP
+#### Objective
+
+Configure the WAN interface to connect to the upstream ISP router.
+
+#### Configuration
+
+| Setting | Value |
+|---------|-------|
+| Configuration Type | DHCP |
+| MAC Address | Default |
+| MTU | Default |
+| MSS | Default |
+
+#### Reason
+
+The ISP router assigns an IP address to the pfSense WAN interface using DHCP. This simplifies management while allowing the upstream router to provide a consistent address using a DHCP reservation if desired.
+
+#### Verification
+
+- WAN interface receives an IP address.
+- pfSense has Internet connectivity.
+- DNS resolution works.
+  
+ Additional WAN Settings
+
+| Setting | Value |
+|---------|-------|
+| Block RFC1918 Private Networks | Disabled |
+| Block Bogon Networks | Disabled |
 
 Reason:
-The WAN interface receives its IP address automatically from the ISP/home router.
+The WAN interface is connected to an upstream home router that uses a private IP address.
 ## Interface Configuration
 
 ## VLAN Configuration
