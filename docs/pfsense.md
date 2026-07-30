@@ -2,7 +2,28 @@
 
 ## Purpose
 
+pfSense is the central firewall and router for the home lab.
+
+Responsibilities:
+- Route traffic between VLANs
+- Protect the network with firewall rules
+- Provide DHCP services
+- Perform Network Address Translation (NAT)
+- Support VPN access
+- Act as the default gateway for all internal networks
 ## Hardware
+
+## Hardware
+
+| Item | Value |
+|------|-------|
+| Hostname | fw01 |
+| Device | Fanless Mini PC |
+| CPU | Intel Celeron J6412 |
+| Memory | 8 GB RAM |
+| Storage | 128 GB SSD |
+| Network Interfaces | 6 × Intel i226-V 2.5 GbE |
+| Software | pfSense CE 2.8.1 |
 
 ## Network Design
 
