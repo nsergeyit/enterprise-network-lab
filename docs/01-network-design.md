@@ -31,9 +31,10 @@ fw01 (pfSense)
 sw01 (TP-Link TL-SG108PE)
     │
 ├── Management
+├── Servers
 ├── Workstations
 ├── IoT
-└── Servers
+└── Guest
 
 ---
 
@@ -42,9 +43,10 @@ sw01 (TP-Link TL-SG108PE)
 | VLAN | Name | Network | Gateway |
 |------|------|---------|---------|
 | 10 | Management | 10.0.10.0/24 | 10.0.10.1 |
-| 20 | Workstations | 10.0.20.0/24 | 10.0.20.1 |
-| 30 | IoT | 10.0.30.0/24 | 10.0.30.1 |
-| 40 | Servers | 10.0.40.0/24 | 10.0.40.1 |
+| 20 | Servers | 10.0.20.0/24 | 10.0.20.1 |
+| 30 | Workstations | 10.0.30.0/24 | 10.0.30.1 |
+| 40 | IoT | 10.0.40.0/24 | 10.0.40.1 |
+| 50 | Guest | 10.0.50.0/24 | 10.0.50.1 |
 
 ---
 
