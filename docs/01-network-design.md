@@ -22,6 +22,7 @@ It serves as the reference for network configuration, addressing, VLANs, and phy
 
 # Physical Topology
 
+```text
 Internet
     │
 ISP Router
@@ -30,11 +31,12 @@ fw01 (pfSense)
     │
 sw01 (TP-Link TL-SG108PE)
     │
-├── Management
-├── Servers
-├── Workstations
-├── IoT
-└── Guest
+├── VLAN 10 - Management
+├── VLAN 20 - Servers
+├── VLAN 30 - Workstations
+├── VLAN 40 - IoT
+└── VLAN 50 - Guest
+```
 
 ---
 
