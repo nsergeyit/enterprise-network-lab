@@ -131,7 +131,16 @@ LAN Address: 10.0.10.1/24
 ## Interface Configuration
 
 ## VLAN Configuration
+## Planned VLANs
 
+| VLAN | Name | Subnet | Purpose |
+|------|------|--------|---------|
+| 10 | Management | 10.0.10.0/24 | Network devices (pfSense, switch, APs) |
+| 20 | Servers | 10.0.20.0/24 | Raspberry Pi, Windows Server, Docker |
+| 30 | Clients | 10.0.30.0/24 | PCs and laptops |
+| 40 | IoT | 10.0.40.0/24 | Cameras, smart devices |
+| 50 | Guest | 10.0.50.0/24 | Guest Wi-Fi |
+| 60 | Voice | 10.0.60.0/24 | VoIP phones |
 ## DHCP Configuration
 
 ## DNS Configuration
