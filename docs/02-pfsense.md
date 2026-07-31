@@ -40,7 +40,7 @@ fw01 (pfSense)
 sw01 (TP-Link TL-SG108PE)
 │
 ├── VLAN 10 - Management
-├── VLAN 20 - Users
+├── VLAN 20 - Workstations
 ├── VLAN 30 - IoT
 └── VLAN 40 - Servers
 
