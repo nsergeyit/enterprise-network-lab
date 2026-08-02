@@ -27,7 +27,7 @@ Responsibilities:
 | WAN Connection | DHCP from ISP Router |
 | LAN Address | 10.0.10.1/24 |
 
-## Design Principles
+ ### Design Principles
 
 - Keep the network simple.
 - Separate devices using VLANs.
@@ -75,6 +75,29 @@ sw01 (TP-Link TL-SG108PE)
 - Fresh installation
 - Factory default configuration
 
+### Physical Installation Requirements
+
+The initial pfSense installation and console configuration were completed directly on the firewall mini PC.
+
+### Required Equipment 
+
+-Monitor connected to the mini PC
+-USB keyboard connected to the mini PC
+-pfSense installation media
+-Network cables for WAN and LAN
+
+ Purpose of the Monitor and Keyboard
+
+ The monitor and keyboard were required to:
+
+-Install pfSense
+-View the pfSense console menu
+-Assign physical network interfaces
+-Configure the initial LAN address
+-Confirm that pfSense started successfully
+
+ After the LAN interface and WebGUI were configured, most administration could be completed remotely through the pfSense WebGUI.
+
 ### Installation Status:
 - pfSense installation completed
 - Initial Setup Wizard completed
@@ -105,6 +128,28 @@ Changed from the default during setup.
 
 ## Interface Configuration
 
+### Initial Interface Assignment
+
+During the initial console setup, the physical network interfaces were assigned as follows:
+
+| pfSense Interface | Physical Interface | Purpose |
+|-------------------|--------------------|---------|
+| WAN | igc0 | ISP Router |
+| LAN | igc1 | Managed Switch |
+
+The pfSense console also provided the option to assign additional optional interfaces.
+
+> **Note**
+>
+> Additional physical interfaces were intentionally left unassigned.
+> They may be used later for:
+>
+> - Management
+> - DMZ
+> - Wireless
+> - High Availability
+> - Lab testing
+
 ### WAN Configuration
 
 #### Objective
@@ -116,6 +161,7 @@ Configure the WAN interface to connect to the upstream ISP router.
 | Setting | Value |
 |---------|-------|
 | Interface | WAN |
+|Physical Interface |igc0 |
 | Type | DHCP |
 | MAC Address | Default |
 | MTU | Default |
@@ -139,6 +185,7 @@ The WAN interface receives its IPv4 address from the upstream ISP router using D
 | Setting      | Value            |
 | ------------ | ---------------- |
 | Interface    | LAN              |
+| Physical Interface | igc1        |
 | Type         | Static           |
 | IPv4 Address | 10.0.10.1/24     |
 | IPv6         | Disabled         |
