@@ -81,20 +81,20 @@ The initial pfSense installation and console configuration were completed direct
 
 ### Required Equipment 
 
--Monitor connected to the mini PC
--USB keyboard connected to the mini PC
--pfSense installation media
--Network cables for WAN and LAN
+- Monitor connected to the mini PC
+- USB keyboard connected to the mini PC
+- fSense installation media
+- Network cables for WAN and LAN
 
  Purpose of the Monitor and Keyboard
 
  The monitor and keyboard were required to:
 
--Install pfSense
--View the pfSense console menu
--Assign physical network interfaces
--Configure the initial LAN address
--Confirm that pfSense started successfully
+- Install pfSense
+- View the pfSense console menu
+- Assign physical network interfaces
+- Configure the initial LAN address
+- Confirm that pfSense started successfully
 
  After the LAN interface and WebGUI were configured, most administration could be completed remotely through the pfSense WebGUI.
 
