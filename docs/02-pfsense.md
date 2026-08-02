@@ -56,15 +56,21 @@ sw01 (TP-Link TL-SG108PE)
 └── VLAN 50 - Guest
 ```
 
-### Addressing Plan
+### Logical Network
 
-| VLAN | Name | Network | Gateway |
-|------|------|---------|---------|
-| 10 | Management | 10.0.10.0/24 | 10.0.10.1 |
-| 20 | Servers | 10.0.20.0/24 | 10.0.20.1 |
-| 30 | Workstations | 10.0.30.0/24 | 10.0.30.1 |
-| 40 | IoT | 10.0.40.0/24 | 10.0.40.1 |
-| 50 | Guest | 10.0.50.0/24 | 10.0.50.1 |
+| VLAN | Name | Network | Gateway | Purpose |
+|------|------|---------|---------|---------|
+| 10 | Management | 10.0.10.0/24 | 10.0.10.1 | Network infrastructure |
+| 20 | Servers | 10.0.20.0/24 | 10.0.20.1 | Windows Server, Raspberry Pi, Docker |
+| 30 | Workstations | 10.0.30.0/24 | 10.0.30.1 | PCs and laptops | 
+| 40 | IoT | 10.0.40.0/24 | 10.0.40.1 | Cameras and smart devices |
+| 50 | Guest | 10.0.50.0/24 | 10.0.50.1 | Guest wireless network |
+
+### Traffic Flow
+- Internet traffic passes through the ISP router to pfSense.
+- pfSense routes traffic between VLANs.
+- Firewall rules determine which VLANs are allowed to communicate.
+- All internal devices use pfSense as their default gateway.
 
 ## Installation
 
