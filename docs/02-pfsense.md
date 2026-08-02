@@ -208,7 +208,7 @@ The WAN interface receives its IPv4 address from the upstream ISP router using D
 
 Create separate networks for management, servers, workstations, IoT devices, and guests while allowing firewall rules to control communication between them.
 
-### Planned VLANs
+### Configured VLANs
 
 | VLAN | Name | Subnet | Purpose |
 |------|------|--------|---------|
