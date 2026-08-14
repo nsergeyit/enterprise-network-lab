@@ -78,4 +78,3 @@ pfSense is the central firewall, router, and security gateway for the Enterprise
 | Action | Interface | Address Family | Protocol | Source | Destination | Description |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Pass** | MGMT | IPv4 | Any | `MGMT subnets` | Any | Allow Management traffic outbound |
-File: docs/03-switch.md
