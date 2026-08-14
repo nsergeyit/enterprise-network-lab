@@ -59,7 +59,7 @@ sw01 (TP-Link TL-SG108PE)
 # Infrastructure IP Addresses
 
 | Device | Interface/VLAN | IP Address | Subnet Mask |
-|---------|------------|
+|---------|------------|---------------|------------|
 | fw01 (LAN Parent) | Base igc1 | 10.0.0.1 | /24 |
 |fwo1 (MGMT Gateway) |VLAN 10 | 10.0.10.1 | /24 |
 | sw01 | VLAN 10 | 10.0.10.2 | /24 |
