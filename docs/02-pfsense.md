@@ -1,8 +1,5 @@
 ---
 
-### File: `docs/02-pfsense.md`
-
-```markdown
 # pfSense Configuration
 
 ## Purpose
