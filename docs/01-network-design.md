@@ -28,7 +28,7 @@ sw01 (TP-Link TL-SG108PE)
    ├── VLAN 30 - Workstations
    ├── VLAN 40 - IoT
    └── VLAN 50 - Guest
-
+```
 ---
 
 # Logical Network Design
