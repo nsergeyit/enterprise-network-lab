@@ -1,42 +1,33 @@
 # Network Design
 
 ## Purpose
+This document describes the architecture and design decisions for the Enterprise Home Lab. It serves as the reference for network configuration, addressing, VLANs, and physical connectivity.
 
-This document describes the architecture and design decisions for the Enterprise Home Lab.
+## Design Goals
+* Keep the network simple.
+* Separate devices using VLANs.
+* Use static IP addresses for infrastructure.
+* Use DHCP for client devices.
+* Document every configuration change.
+* Keep backups after major changes.
+* Follow enterprise networking best practices.
 
-It serves as the reference for network configuration, addressing, VLANs, and physical connectivity.
-
----
-
-# Design Goals
-
-- Keep the network simple.
-- Separate devices using VLANs.
-- Use static IP addresses for infrastructure.
-- Use DHCP for client devices.
-- Document every configuration change.
-- Keep backups after major changes.
-- Follow enterprise networking best practices.
-
----
-
-# Physical Topology
-
+## Physical Topology
 ```text
 Internet
-    │
-ISP Router
-    │
+   │
+ISP Router (192.168.2.x)
+   │ (WAN - igc0)
 fw01 (pfSense)
-    │
+   │ (LAN - igc1 / Trunk Port 8)
 sw01 (TP-Link TL-SG108PE)
-    │
-├── VLAN 10 - Management
-├── VLAN 20 - Servers
-├── VLAN 30 - Workstations
-├── VLAN 40 - IoT
-└── VLAN 50 - Guest
-```
+   │
+   ├── Port 7: VLAN 10 (Management Laptop)
+   ├── VLAN 10 - Management
+   ├── VLAN 20 - Servers
+   ├── VLAN 30 - Workstations
+   ├── VLAN 40 - IoT
+   └── VLAN 50 - Guest
 
 ---
 
