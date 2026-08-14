@@ -14,3 +14,7 @@
 * **Issue:** Administration laptop on VLAN 10 (`10.0.10.x`) lost web interface access to pfSense at `10.0.0.1`.
 * **Cause:** pfSense isolates interfaces and blocks cross-subnet/inter-VLAN traffic by default.
 * **Solution:** Temporarily set a static IP on the laptop (`10.0.0.50`), logged into `10.0.0.1`, and created a firewall pass rule under **Firewall > Rules > MGMT** allowing `MGMT subnets` access to `Any` destination.
+## 4. Unintended Inter-VLAN Access for IoT and Guest Networks
+* **Issue:** A single "Pass to Any" rule on IoT (VLAN 40) and Guest (VLAN 50) permitted isolated devices to communicate with internal management and server infrastructure.
+* **Cause:** "Destination: Any" in pfSense includes local private interfaces in addition to public internet destinations.
+* **Solution:** Created an Alias `Private_IPs` containing RFC 1918 ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Configured a **Block** rule above a **Pass Any** rule on both IoT and Guest interfaces targeting `Private_IPs`.
