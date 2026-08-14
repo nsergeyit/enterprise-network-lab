@@ -57,24 +57,59 @@ pfSense is the central firewall, router, and security gateway for the Enterprise
 | **IPv4 Address** | `10.0.0.1/24` |
 | **IPv6** | Disabled |
 
-### VLAN 10 (MGMT) Interface Configuration
-| Setting | Value |
-| :--- | :--- |
-| **Parent Interface** | `LAN (igc1)` |
-| **VLAN Tag** | `10` |
-| **Description** | `MGMT` |
-| **IPv4 Address** | `10.0.10.1/24` |
+### Assigned VLAN Interfaces
+| Interface | Parent | Tag | Static Gateway IP | Subnet |
+| :--- | :--- | :---: | :--- | :--- |
+| **MGMT** | `igc1` | `10` | `10.0.10.1` | `/24` |
+| **SERVERS** | `igc1` | `20` | `10.0.20.1` | `/24` |
+| **WORKSTATIONS** | `igc1` | `30` | `10.0.30.1` | `/24` |
+| **IOT** | `igc1` | `40` | `10.0.40.1` | `/24` |
+| **GUEST** | `igc1` | `50` | `10.0.50.1` | `/24` |
 
-## DHCP Configuration (VLAN 10)
-| Setting | Value |
-| :--- | :--- |
-| **Interface** | `MGMT` (VLAN 10) |
-| **DHCP Server** | Enabled |
-| **Subnet Range** | `10.0.10.10` – `10.0.10.254` |
+## DHCP Pools
+| Interface | Enabled | Dynamic IP Range |
+| :--- | :---: | :--- |
+| **MGMT (VLAN 10)** | Yes | `10.0.10.10` – `10.0.10.254` |
+| **SERVERS (VLAN 20)** | Yes | `10.0.20.100` – `10.0.20.200` |
+| **WORKSTATIONS (VLAN 30)** | Yes | `10.0.30.10` – `10.0.30.200` |
+| **IOT (VLAN 40)** | Yes | `10.0.40.10` – `10.0.40.200` |
+| **GUEST (VLAN 50)** | Yes | `10.0.50.10` – `10.0.50.200` |
 
-## Firewall Rules
+## Firewall Aliases
 
-### VLAN 10 Rules
-| Action | Interface | Address Family | Protocol | Source | Destination | Description |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Pass** | MGMT | IPv4 | Any | `MGMT subnets` | Any | Allow Management traffic outbound |
+### `Private_IPs` (RFC 1918 Networks)
+* **Type:** Network(s)
+* **Subnets Included:**
+  * `10.0.0.0/8`
+  * `172.16.0.0/12`
+  * `192.168.0.0/16`
+* **Purpose:** Defines all internal private network spaces to enforce isolation policies on IoT and Guest networks.
+
+## Firewall Rules Summary
+
+### MGMT (VLAN 10)
+| Action | Interface | Protocol | Source | Destination | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Pass** | MGMT | Any | `MGMT subnets` | Any | Full outbound & Inter-VLAN management access |
+
+### SERVERS (VLAN 20)
+| Action | Interface | Protocol | Source | Destination | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Pass** | SERVERS | Any | `SERVERS subnets` | Any | Outbound internet and inter-VLAN access |
+
+### WORKSTATIONS (VLAN 30)
+| Action | Interface | Protocol | Source | Destination | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Pass** | WORKSTATIONS | Any | `WORKSTATIONS subnets` | Any | Outbound internet and inter-VLAN access |
+
+### IOT (VLAN 40) - Isolated Network
+| Order | Action | Interface | Protocol | Source | Destination | Description |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Block** | IOT | Any | `IOT subnets` | `Private_IPs` | Block access to internal private subnets |
+| **2** | **Pass** | IOT | Any | `IOT subnets` | Any | Allow outbound internet traffic only |
+
+### GUEST (VLAN 50) - Isolated Network
+| Order | Action | Interface | Protocol | Source | Destination | Description |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | **Block** | GUEST | Any | `GUEST subnets` | `Private_IPs` | Block access to internal private subnets |
+| **2** | **Pass** | GUEST | Any | `GUEST subnets` | Any | Allow outbound internet traffic only |
