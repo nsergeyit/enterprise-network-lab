@@ -51,4 +51,12 @@ A static DHCP mapping was added in pfSense for the Raspberry Pi.
 
 The Raspberry Pi successfully received the reserved IP address `10.0.20.10`.
 
+### Remote Access
 
+SSH remote access was enabled and tested successfully.
+
+The Raspberry Pi can be accessed remotely using:
+
+`ssh sergey@10.0.20.10`
+
+SSH access was verified from another computer on the network.
