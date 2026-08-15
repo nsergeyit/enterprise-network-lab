@@ -9,11 +9,29 @@ The Raspberry Pi is used as a Linux server in the Enterprise Network Lab.
 | Item | Value |
 |---|---|
 | Device | Raspberry Pi 3B+ |
-| Operating System | Raspberry Pi OS Lite 64-bit |
+| Operating System | Raspberry Pi OS Lite 64-bit (Debian 13 Trixie) |
 
 ## Operating System Installation
 
 Raspberry Pi OS was installed from scratch using Raspberry Pi Imager.
+
+## Initial Configuration
+
+| Setting | Value |
+|---|---|
+| Hostname | rpi01 |
+| Username | sergey |
+| IP Address | 10.0.20.10 |
+| Architecture | aarch64 (64-bit ARM) |
+| OS Base | Debian GNU/Linux 13 (Trixie) |
+
+The operating system installation and architecture were verified from the command line using:
+
+`cat /etc/rpi-issue`
+
+`cat /etc/os-release`
+
+`uname -m`
 
 ### Installation Details
 
