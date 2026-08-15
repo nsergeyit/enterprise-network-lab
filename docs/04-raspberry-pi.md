@@ -1,62 +1,56 @@
-# Raspberry Pi Server
+# Raspberry Pi Infrastructure Node (`rpi01`)
 
-## Purpose
+## Overview
+`rpi01` serves as the primary, always-on Linux container node for the Enterprise Home Lab. Located on **VLAN 20 (SERVERS)**, it hosts core management services, status dashboards, and container orchestration tools.
 
-The Raspberry Pi is used as a Linux server in the Enterprise Network Lab.
+* **Hostname:** `rpi01`
+* **IP Address:** `10.0.20.10/24`
+* **Default Gateway:** `10.0.20.1` (`fw01` SERVERS interface)
+* **VLAN Assignment:** VLAN 20 (SERVERS)
+* **Connected Switch Port:** `sw01` Port 2 (Untagged VLAN 20, PVID 20)
+* **Operating System:** Raspberry Pi OS 64-bit (Linux)
 
-## Hardware
+---
 
-| Item | Value |
-|---|---|
-| Device | Raspberry Pi 3B+ |
-| Operating System | Raspberry Pi OS Lite 64-bit (Debian 13 Trixie) |
+## 1. Purpose & Architectural Role
 
-## Operating System Installation
+### Why a Dedicated Raspberry Pi?
+* **High Availability & Low Power:** Runs 24/7 with minimal power consumption, keeping critical monitoring services active even if hypervisors (`hv01`) or main servers undergo maintenance.
+* **Network Isolation:** Located on VLAN 20 (SERVERS), separating the Raspberry Pi at Layer 2 from devices on other VLANs. Layer 3 inter-VLAN traffic is controlled by pfSense firewall rules.
+* **Centralized Container Host:** Acts as a lightweight host for Docker-based infrastructure and monitoring applications.
 
-Raspberry Pi OS was installed from scratch using Raspberry Pi Imager.
+---
 
-### Installation Details
+## 2. Base System & Network Installation
 
-- Raspberry Pi OS Lite (64-bit) was installed.
-- A fresh installation was performed on the microSD card.
-- The Raspberry Pi was booted successfully after installation.
+### Physical & Switch Configuration
+1. Connected the Raspberry Pi Ethernet interface to **Port 2** on the TP-Link switch (`sw01`).
+2. Configured **Port 2** as an **Untagged** port in **VLAN 20 (SERVERS)**.
+3. Updated the 802.1Q PVID setting for **Port 2** to `20`.
 
-## Initial Configuration
+### pfSense DHCP Static Reservation
+To ensure `rpi01` always retains a consistent IP address without hardcoding static network files on the host:
+1. Located the Ethernet MAC address of `rpi01`.
+2. Created a Static DHCP Mapping under **Services > DHCP Server > SERVERS**:
+   * **MAC Address:** `<RPI_MAC_ADDRESS>`
+   * **IP Address:** `10.0.20.10`
+   * **Hostname:** `rpi01`
+   * **Description:** `Raspberry Pi Infrastructure Node`
 
-| Setting | Value |
-|---|---|
-| Hostname | rpi01 |
-| Username | sergey |
-| IP Address | 10.0.20.10 (pfSense DHCP static mapping) |
-| Architecture | aarch64 (64-bit ARM) |
-| OS Base | Debian GNU/Linux 13 (Trixie) |
+---
 
-The operating system installation and architecture were verified from the command line using:
+## 3. Docker & Docker Compose Engine Setup
 
-`cat /etc/rpi-issue`
+### What is Docker?
+Docker is an open-source containerization platform that packages applications and their dependencies into lightweight, isolated execution environments called containers.
 
-`cat /etc/os-release`
+### Why Use Docker?
+* **Isolation:** Services run in independent environments without dependency conflicts.
+* **Portability:** Container configurations can be defined as code and easily backed up or redeployed.
+* **Low Overhead:** Containers share the host operating system kernel, making them significantly faster and lighter than full virtual machines.
 
-`uname -m`
-
-### Static DHCP Mapping
-
-A static DHCP mapping was added in pfSense for the Raspberry Pi.
-
-| Setting | Value |
-|---|---|
-| Hostname | rpi01 |
-| Reserved IP Address | 10.0.20.10 (pfSense DHCP static mapping) |
-| DHCP Server | pfSense |
-
-The Raspberry Pi successfully received the reserved IP address `10.0.20.10`.
-
-### Remote Access
-
-SSH remote access was enabled and tested successfully.
-
-The Raspberry Pi can be accessed remotely using:
-
-`ssh sergey@10.0.20.10`
-
-SSH access was verified from another computer on the network.
+### Installation Steps Executed
+1. **Installed Docker Engine via the Official Automated Script:**
+   ```bash
+   curl -fsSL [https://get.docker.com](https://get.docker.com) -o get-docker.sh
+   sudo sh get-docker.sh
