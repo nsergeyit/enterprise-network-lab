@@ -46,25 +46,24 @@ sw01 (TP-Link TL-SG108PE)
 
 # Hostname Standards
 
-| Device | Hostname |
-|---------|----------|
-| Firewall | fw01 |
-| Switch | sw01 |
-| Raspberry Pi | rpi01 |
-| Windows Server | dc01 |
-| Proxmox | hv01 |
+| Device | Hostname | Description |
+|:---|:---|:---|
+| Firewall | fw01 | Central Security Gateway |
+| Switch | sw01 | Managed L2 Switch |
+| Raspberry Pi | rpi01 | Container Node & Services Host |
+| Windows Server | dc01 | Domain Controller |
+| Proxmox | hv01 | Virtualization Host |
 
 ---
 
-# Infrastructure IP Addresses
+# Infrastructure IP Assignments
 
-| Device | Interface/VLAN | IP Address | Subnet Mask |
-|---------|------------|---------------|------------|
-| fw01 (LAN Parent) | Base igc1 | 10.0.0.1 | /24 |
-|fwo1 (MGMT Gateway) |VLAN 10 | 10.0.10.1 | /24 |
-| sw01 | VLAN 10 | 10.0.10.2 | /24 |
-| rpi01 | VLAN 20 | 10.0.20.10 | /24 |
-| dc01 | VLAN 20 | 10.0.20.10 | /24 |
+| Device | Subnet / Interface | Assignment Type | IP Address |
+| :--- | :--- | :--- | :--- |
+| **fw01** | LAN Parent (`igc1`) | Static | `10.0.0.1/24` |
+| **fw01** | MGMT (`VLAN 10`) | Static | `10.0.10.1/24` |
+| **sw01** | MGMT (`VLAN 10`) | Static | `10.0.10.2/24` |
+| **rpi01** | SERVERS (`VLAN 20`) | Static Mapping (DHCP) | `10.0.20.10/24` |
 
 ---
 
