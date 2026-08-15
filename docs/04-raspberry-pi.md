@@ -33,6 +33,18 @@ The operating system installation and architecture were verified from the comman
 
 `uname -m`
 
+### Static DHCP Mapping
+
+A static DHCP mapping was added in pfSense for the Raspberry Pi.
+
+| Setting | Value |
+|---|---|
+| Hostname | rpi01 |
+| Reserved IP Address | 10.0.20.10 |
+| DHCP Server | pfSense |
+
+The Raspberry Pi successfully received the reserved IP address `10.0.20.10`.
+
 ### Installation Details
 
 - Raspberry Pi OS Lite (64-bit) was installed.
