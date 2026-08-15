@@ -15,13 +15,19 @@ The Raspberry Pi is used as a Linux server in the Enterprise Network Lab.
 
 Raspberry Pi OS was installed from scratch using Raspberry Pi Imager.
 
+### Installation Details
+
+- Raspberry Pi OS Lite (64-bit) was installed.
+- A fresh installation was performed on the microSD card.
+- The Raspberry Pi was booted successfully after installation.
+
 ## Initial Configuration
 
 | Setting | Value |
 |---|---|
 | Hostname | rpi01 |
 | Username | sergey |
-| IP Address | 10.0.20.10 |
+| IP Address | 10.0.20.10 (pfSense DHCP static mapping) |
 | Architecture | aarch64 (64-bit ARM) |
 | OS Base | Debian GNU/Linux 13 (Trixie) |
 
@@ -40,13 +46,9 @@ A static DHCP mapping was added in pfSense for the Raspberry Pi.
 | Setting | Value |
 |---|---|
 | Hostname | rpi01 |
-| Reserved IP Address | 10.0.20.10 |
+| Reserved IP Address | 10.0.20.10 (pfSense DHCP static mapping) |
 | DHCP Server | pfSense |
 
 The Raspberry Pi successfully received the reserved IP address `10.0.20.10`.
 
-### Installation Details
 
-- Raspberry Pi OS Lite (64-bit) was installed.
-- A fresh installation was performed on the microSD card.
-- The Raspberry Pi was booted successfully after installation.
