@@ -15,10 +15,9 @@
 ## 1. Purpose & Architectural Role
 
 ### Why a Dedicated Raspberry Pi?
-* **High Availability & Low Power:** Runs 24/7 with minimal power consumption, keeping critical monitoring services active even if hypervisors (`hv01`) or main servers undergo maintenance.
+* **Low-Power, Always-On Host:** Runs 24/7 with minimal power consumption, keeping core management services available even when primary hypervisors (`hv01`) or main servers are powered down for maintenance.
 * **Network Isolation:** Located on VLAN 20 (SERVERS), separating the Raspberry Pi at Layer 2 from devices on other VLANs. Layer 3 inter-VLAN traffic is controlled by pfSense firewall rules.
 * **Centralized Container Host:** Acts as a lightweight host for Docker-based infrastructure and monitoring applications.
-
 ---
 
 ## 2. Base System & Network Installation
