@@ -55,15 +55,16 @@ Docker is an open-source containerization platform that packages applications an
    curl -fsSL https://get.docker.com -o get-docker.sh
    sudo sh get-docker.sh
 2. Configured Non-Root User Permissions:
-   Added the primary user `(sergey)` to the `docker` group to enable running Docker commands without requiring sudo:
+   Added the primary user `(sergey)` to the `docker` group to enable running Docker commands without requiring `sudo`:
+   ```bash
    sudo usermod -aG docker $USER
    newgrp docker
-3. Enabled Automatic Boot on Startup:
+4. Enabled Automatic Boot on Startup:
    sudo systemctl enable --now docker
-4. Verified Engine Installation:
+5. Verified Engine Installation:
    docker version
    docker compose version
-5. Deployed Management Applications
+6. Deployed Management Applications
    Application 1: Portainer CE
    What it is: Portainer Community Edition is a web-based management user interface for Docker environments.
 
