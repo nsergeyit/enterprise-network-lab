@@ -127,7 +127,7 @@ Membership was verified using:
 
     groups
 
-The docker group was present in the user's group membership.
+The `docker` group was present in the user's group membership.
 
 ### Automatic Startup
  Docker was configured to start automatically during system boot:
@@ -152,7 +152,7 @@ Docker Engine and Docker Compose installations were verified using:
 docker --version
 docker compose version
 ```
- Component | Version |
+| Component | Version |
 | :--- | :--- |
 | **Docker Engine** | `29.7.2` |
 | **Docker Compose** | `v5.4.0` |
@@ -173,6 +173,38 @@ docker compose version
 ---
 
 ## 6. Docker Compose Deployment
+### Deployment Verification
+
+The Compose project and running containers were verified using:
+
+```bash
+docker compose ls
+docker ps
+```
+The deployment is managed as the `management` Compose project using:
+
+`/home/sergey/docker/management/docker-compose.yml`
+
+Both containers were confirmed running:
+
+| Container | Status |
+| :--- | :--- |
+| `portainer` | Up |
+| `uptime-kuma` | Up (healthy) | 
+
+### Persistent Storage
+
+Docker volumes were verified using:
+
+```bash
+docker volume ls
+```
+The following persistent volumes are present:
+
+| Volume | Purpose |
+| :--- | :--- |
+| `management_portainer_data` | Stores Portainer configuration and data |
+| `management_uptime-kuma-data` | Stores Uptime Kuma configuration, monitors, and history| 
 
 ### Directory Structure
 * **Stack Directory:** `~/docker/management/`
@@ -207,13 +239,6 @@ docker compose version
       portainer_data:
       uptime-kuma-data:
 
-### Stack Deployment Commands
-    cd ~/docker/management
-    docker compose up -d
-
-### Verification Commands
-    docker ps
-    docker compose ps
 
 ---
 
