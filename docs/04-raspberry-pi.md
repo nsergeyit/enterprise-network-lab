@@ -80,7 +80,7 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
     newgrp docker
 
 ### Automatic Startup
-Configured the Docker system daemon to start automatically on system boot:
+    Configured the Docker system daemon to start automatically on system boot:
     sudo systemctl enable --now docker
 
 ### Verification
