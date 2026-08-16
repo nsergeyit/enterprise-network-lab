@@ -9,7 +9,7 @@
 | **IP Address** | `10.0.20.10/24` |
 | **Default Gateway** | `10.0.20.1` |
 | **VLAN** | VLAN 20 - SERVERS |
-| **Switch Port** | `sw01` Port 2 |
+| **Switch Port** | `sw01` Port 4 |
 | **Port Mode** | Untagged VLAN 20 |
 | **PVID** | `20` |
 | **Operating System** | Raspberry Pi OS 64-bit |
@@ -31,13 +31,13 @@ The Raspberry Pi provides a low-power, always-on platform for essential infrastr
 ## 2. Network Configuration
 
 ### Physical Connection
-The Raspberry Pi Ethernet interface is connected directly to **Port 2** on the managed switch (`sw01`).
+The Raspberry Pi Ethernet interface is connected directly to **Port 4** on the managed switch (`sw01`).
 
 ### Switch Configuration
 | Setting | Value |
 | :--- | :--- |
 | **Switch** | `sw01` |
-| **Port** | `2` |
+| **Port** | `4` |
 | **VLAN** | `20 - SERVERS` |
 | **VLAN Membership** | Untagged |
 | **PVID** | `20` |
@@ -70,12 +70,16 @@ Docker provides a standardized containerization engine to deploy and manage infr
 
 ### Installation Steps Executed
 1. Download the official Docker installation script:
-    curl -fsSL [https://get.docker.com](https://get.docker.com) -o get-docker.sh
+```bash
+   curl -fsSL [https://get.docker.com](https://get.docker.com) -o get-docker.sh
+```
 2. Execute the installer script:
+ ```bash
     sudo sh get-docker.sh
-
+ ```  
 ### User Permissions
 Granted non-root Docker execution permissions to the primary user (`sergey`):
+
     sudo usermod -aG docker $USER
     newgrp docker
 
@@ -94,12 +98,12 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
 
 ### Portainer CE
 * **Purpose:** Web-based container management interface for monitoring containers, images, volumes, and stacks.
-* **Primary URL:** `[https://10.0.20.10:9443](https://10.0.20.10:9443)`
-* **HTTP Fallback URL:** `[http://10.0.20.10:9000](http://10.0.20.10:9000)`
+* **Primary URL:** `https://10.0.20.10:9443`
+* **HTTP Fallback URL:** `http://10.0.20.10:9000`
 
 ### Uptime Kuma
 * **Purpose:** Infrastructure availability monitoring utilizing HTTP/S, ICMP Ping, and TCP port checks.
-* **Management URL:** `[http://10.0.20.10:3001](http://10.0.20.10:3001)`
+* **Management URL:** `http://10.0.20.10:3001`
 
 ---
 
