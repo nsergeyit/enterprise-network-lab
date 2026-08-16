@@ -60,11 +60,13 @@ Docker is an open-source containerization platform that packages applications an
    sudo usermod -aG docker $USER
    newgrp docker
 4. Enabled Automatic Boot on Startup:
+   ```bash
    sudo systemctl enable --now docker
-5. Verified Engine Installation:
+6. Verified Engine Installation:
+   ```bash
    docker version
    docker compose version
-6. Deployed Management Applications
+8. Deployed Management Applications
    Application 1: Portainer CE
    What it is: Portainer Community Edition is a web-based management user interface for Docker environments.
 
