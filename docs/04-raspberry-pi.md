@@ -55,7 +55,7 @@ Docker is an open-source containerization platform that packages applications an
    curl -fsSL https://get.docker.com -o get-docker.sh
    sudo sh get-docker.sh
 2. Configured Non-Root User Permissions:
-   Added the primary user (sergey) to the docker group to enable running Docker commands without requiring sudo:
+   Added the primary user `(sergey)` to the `docker` group to enable running Docker commands without requiring sudo:
    sudo usermod -aG docker $USER
    newgrp docker
 3. Enabled Automatic Boot on Startup:
