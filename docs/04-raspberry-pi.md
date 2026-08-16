@@ -65,7 +65,7 @@ Docker is an open-source containerization platform that packages applications an
    ```bash
    docker version
    docker compose version
-8. Deployed Management Applications
+## 4. Deployed Management Applications
    Application 1: Portainer CE
    What it is: Portainer Community Edition is a web-based management user interface for Docker environments.
 
