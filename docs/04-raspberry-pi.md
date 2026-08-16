@@ -1,117 +1,169 @@
 # Raspberry Pi Infrastructure Node (`rpi01`)
 
 ## Overview
-`rpi01` serves as the primary, always-on Linux container node for the Enterprise Home Lab. Located on **VLAN 20 (SERVERS)**, it hosts core management services, status dashboards, and container orchestration tools.
+`rpi01` serves as the primary always-on Linux container node for the Enterprise Home Lab. It is located on **VLAN 20 (SERVERS)** and hosts core management and monitoring services.
 
-* **Hostname:** `rpi01`
-* **IP Address:** `10.0.20.10/24`
-* **Default Gateway:** `10.0.20.1` (`fw01` SERVERS interface)
-* **VLAN Assignment:** VLAN 20 (SERVERS)
-* **Connected Switch Port:** `sw01` Port 2 (Untagged VLAN 20, PVID 20)
-* **Operating System:** Raspberry Pi OS 64-bit (Linux)
+| Setting | Value |
+| :--- | :--- |
+| **Hostname** | `rpi01` |
+| **IP Address** | `10.0.20.10/24` |
+| **Default Gateway** | `10.0.20.1` |
+| **VLAN** | VLAN 20 - SERVERS |
+| **Switch Port** | `sw01` Port 2 |
+| **Port Mode** | Untagged VLAN 20 |
+| **PVID** | `20` |
+| **Operating System** | Raspberry Pi OS 64-bit |
 
 ---
 
 ## 1. Purpose & Architectural Role
 
-### Why a Dedicated Raspberry Pi?
-* **Low-Power, Always-On Host:** Runs 24/7 with minimal power consumption, keeping core management services available even when primary hypervisors (`hv01`) or main servers are powered down for maintenance.
-* **Network Isolation:** Located on VLAN 20 (SERVERS), separating the Raspberry Pi at Layer 2 from devices on other VLANs. Layer 3 inter-VLAN traffic is controlled by pfSense firewall rules.
-* **Centralized Container Host:** Acts as a lightweight host for Docker-based infrastructure and monitoring applications.
----
+The Raspberry Pi provides a low-power, always-on platform for essential infrastructure services.
 
-## 2. Base System & Network Installation
-
-### Physical & Switch Configuration
-1. Connected the Raspberry Pi Ethernet interface to **Port 2** on the TP-Link switch (`sw01`).
-2. Configured **Port 2** as an **Untagged** port in **VLAN 20 (SERVERS)**.
-3. Updated the 802.1Q PVID setting for **Port 2** to `20`.
-
-### pfSense DHCP Static Reservation
-To ensure `rpi01` always retains a consistent IP address without hardcoding static network files on the host:
-1. Located the Ethernet MAC address of `rpi01`.
-2. Created a Static DHCP Mapping under **Services > DHCP Server > SERVERS**:
-   * **MAC Address:** `<RPI_MAC_ADDRESS>`
-   * **IP Address:** `10.0.20.10`
-   * **Hostname:** `rpi01`
-   * **Description:** `Raspberry Pi Infrastructure Node`
+* **Host Docker Containers:** Centralized host for containerized management stacks.
+* **Infrastructure Monitoring:** Continuous availability monitoring for network devices and hosts.
+* **Web-Based Docker Management:** Graphical interface for container administration.
+* **Low-Power, Always-On Host:** Remains online when primary hypervisors (`hv01`) or larger servers undergo maintenance.
+* **Network Isolation:** Separates infrastructure management services from workstation and IoT subnets at Layer 2.
 
 ---
 
-## 3. Docker & Docker Compose Engine Setup
+## 2. Network Configuration
 
-### What is Docker?
-Docker is an open-source containerization platform that packages applications and their dependencies into lightweight, isolated execution environments called containers.
+### Physical Connection
+The Raspberry Pi Ethernet interface is connected directly to **Port 2** on the managed switch (`sw01`).
 
-### Why Use Docker?
-* **Isolation:** Services run in independent environments without dependency conflicts.
-* **Portability:** Container configurations can be defined as code and easily backed up or redeployed.
-* **Low Overhead:** Containers share the host operating system kernel, making them significantly faster and lighter than full virtual machines.
+### Switch Configuration
+| Setting | Value |
+| :--- | :--- |
+| **Switch** | `sw01` |
+| **Port** | `2` |
+| **VLAN** | `20 - SERVERS` |
+| **VLAN Membership** | Untagged |
+| **PVID** | `20` |
+
+*Note: The Raspberry Pi does not process 802.1Q tags directly. The switch port configuration automatically places untagged frames from Port 2 into VLAN 20.*
+
+### IP & Static Reservation
+| Setting | Value |
+| :--- | :--- |
+| **IP Address** | `10.0.20.10` |
+| **Subnet Mask** | `/24` (`255.255.255.0`) |
+| **Gateway** | `10.0.20.1` |
+| **Assignment Method** | pfSense DHCP Static Mapping |
+
+A DHCP static mapping was created under **Services → DHCP Server → SERVERS** so `rpi01` consistently receives the same IP address without requiring hardcoded static network configuration files on the host OS:
+
+| Setting | Value |
+| :--- | :--- |
+| **MAC Address** | `<RPI_MAC_ADDRESS>` |
+| **IP Address** | `10.0.20.10` |
+| **Hostname** | `rpi01` |
+| **Description** | `Raspberry Pi Infrastructure Node` |
+
+---
+
+## 3. Docker Engine Setup
+
+### Purpose
+Docker provides a standardized containerization engine to deploy and manage infrastructure applications in isolated environments.
 
 ### Installation Steps Executed
-1. **Installed Docker Engine via the Official Automated Script:**
-   ```bash
-   curl -fsSL https://get.docker.com -o get-docker.sh
-   sudo sh get-docker.sh
-2. Configured Non-Root User Permissions:
-   Added the primary user `(sergey)` to the `docker` group to enable running Docker commands without requiring `sudo`:
-   ```bash
-   sudo usermod -aG docker $USER
-   newgrp docker
-4. Enabled Automatic Boot on Startup:
-   ```bash
-   sudo systemctl enable --now docker
-6. Verified Engine Installation:
-   ```bash
-   docker version
-   docker compose version
-## 4. Deployed Management Applications
-   Application 1: Portainer CE
-   What it is: Portainer Community Edition is a web-based management user interface for Docker environments.
+1. Download the official Docker installation script:
+    curl -fsSL [https://get.docker.com](https://get.docker.com) -o get-docker.sh
+2. Execute the installer script:
+    sudo sh get-docker.sh
 
-   Why it was installed: Provides a visual dashboard to deploy, monitor, inspect, and manage Docker containers, stacks, volumes, and networks without relying exclusively on the command line.
+### User Permissions
+Granted non-root Docker execution permissions to the primary user (`sergey`):
+    sudo usermod -aG docker $USER
+    newgrp docker
 
-   Access URL: https://10.0.20.10:9443 or http://10.0.20.10:9000
+### Automatic Startup
+Configured the Docker system daemon to start automatically on system boot:
+    sudo systemctl enable --now docker
 
-   Application 2: Uptime Kuma
-   What it is: Uptime Kuma is an open-source, self-hosted service monitoring tool with a real-time status page interface.
+### Verification
+    docker version
+    docker compose version
 
-   Why it was installed: Automatically monitors availability, response latency, and uptime status for critical lab infrastructure (such as fw01, sw01, DNS servers, and internal web portals) via HTTP/S, Ping, and TCP port     checks.
+---
 
-Access URL: http://10.0.20.10:3001
+## 4. Container Services
 
-6. Deployment Specification (docker-compose.yml)
-   The applications are managed as a unified stack using Docker Compose under directory ~/docker/management/docker-compose.yml:
+### Portainer CE
+* **Purpose:** Web-based container management interface for monitoring containers, images, volumes, and stacks.
+* **Primary URL:** `[https://10.0.20.10:9443](https://10.0.20.10:9443)`
+* **HTTP Fallback URL:** `[http://10.0.20.10:9000](http://10.0.20.10:9000)`
 
-   services:
-  portainer:
-    image: portainer/portainer-ce:latest
-    container_name: portainer
-    restart: unless-stopped
-    security_opt:
-      - no-new-privileges:true
+### Uptime Kuma
+* **Purpose:** Infrastructure availability monitoring utilizing HTTP/S, ICMP Ping, and TCP port checks.
+* **Management URL:** `[http://10.0.20.10:3001](http://10.0.20.10:3001)`
+
+---
+
+## 5. Docker Compose Deployment
+
+### Directory Structure
+* **Stack Directory:** `~/docker/management/`
+* **Compose File:** `~/docker/management/docker-compose.yml`
+
+### `docker-compose.yml`
+    services:
+      portainer:
+        image: portainer/portainer-ce:latest
+        container_name: portainer
+        restart: unless-stopped
+        security_opt:
+          - no-new-privileges:true
+        volumes:
+          - /etc/localtime:/etc/localtime:ro
+          - /var/run/docker.sock:/var/run/docker.sock:ro
+          - portainer_data:/data
+        ports:
+          - "9000:9000"
+          - "9443:9443"
+
+      uptime-kuma:
+        image: louislam/uptime-kuma:1
+        container_name: uptime-kuma
+        restart: unless-stopped
+        volumes:
+          - uptime-kuma-data:/app/data
+        ports:
+          - "3001:3001"
+
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-      - portainer_data:/data
-    ports:
-      - 9000:9000
-      - 9443:9443
+      portainer_data:
+      uptime-kuma-data:
 
-  uptime-kuma:
-    image: louislam/uptime-kuma:1
-    container_name: uptime-kuma
-    restart: unless-stopped
-    volumes:
-      - uptime-kuma-data:/app/data
-    ports:
-      - 3001:3001
+### Stack Deployment Commands
+    cd ~/docker/management
+    docker compose up -d
 
-volumes:
-  portainer_data:
-  uptime-kuma-data:
+### Verification Commands
+    docker ps
+    docker compose ps
 
-  Deployment Commands
+---
 
-  cd ~/docker/management
-  docker compose up -d
+## 6. Deployed Services Summary
+
+| Service | Container Name | Port | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Portainer HTTPS** | `portainer` | `9443` | Primary Web UI for Docker |
+| **Portainer HTTP** | `portainer` | `9000` | Alternative Web UI for Docker |
+| **Uptime Kuma** | `uptime-kuma` | `3001` | Infrastructure availability monitoring |
+
+---
+
+## 7. Verification Checklist
+
+- [x] `rpi01` receives `10.0.20.10` via pfSense DHCP.
+- [x] Default gateway is reachable at `10.0.20.1`.
+- [x] Internet connectivity works for outbound package pulls.
+- [x] Docker daemon starts automatically on system boot.
+- [x] `portainer` container status is reported as **Up**.
+- [x] `uptime-kuma` container status is reported as **Up**.
+- [x] Portainer Web UI opens successfully via browser.
+- [x] Uptime Kuma Web UI opens successfully via browser.
