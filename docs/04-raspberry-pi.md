@@ -81,7 +81,7 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
 
 ### Automatic Startup
  Configured the Docker system daemon to start automatically on system boot:
- ```bash
+ 
     sudo systemctl enable --now docker
 
 ### Verification
