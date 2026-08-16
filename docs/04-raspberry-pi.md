@@ -27,8 +27,49 @@ The Raspberry Pi provides a low-power, always-on platform for essential infrastr
 * **Network Isolation:** Separates infrastructure management services from workstation and IoT subnets at Layer 2.
 
 ---
+## 2. Raspberry Pi OS Installation
 
-## 2. Network Configuration
+### Installation Method
+
+A fresh installation of **Raspberry Pi OS Lite 64-bit** was performed using Raspberry Pi Imager.
+
+### Raspberry Pi Imager Configuration
+
+The microSD card was prepared using Raspberry Pi Imager with the following settings:
+
+| Setting | Value |
+| :--- | :--- |
+| **Device** | Raspberry Pi 3B+ |
+| **Operating System** | Raspberry Pi OS Lite 64-bit |
+| **Hostname** | `rpi01` |
+| **Username** | `sergey` |
+| **SSH** | Enabled |
+| **Time Zone** | America/Halifax |
+
+After imaging was completed, the microSD card was installed in the Raspberry Pi and the system was booted.
+
+### Operating System Verification
+
+The installed operating system and architecture were verified using:
+
+```bash
+cat /etc/rpi-issue
+cat /etc/os-release
+uname -m
+```
+The system reported:
+| Setting | Value |
+| :--- | :--- |
+| Operating System | Raspberry Pi OS |
+| Debian Base | Debian GNU/Linux 13 (Trixie) |
+| Architecture | aarch64 (64-bit ARM) |
+| Hostname | rpi01 |
+### Remote Access Verification
+SSH access to the Raspberry Pi was tested successfully:
+```bash
+ssh sergey@10.0.20.10
+```
+## 3. Network Configuration
 
 ### Physical Connection
 The Raspberry Pi Ethernet interface is connected directly to **Port 4** on the managed switch (`sw01`).
@@ -42,7 +83,7 @@ The Raspberry Pi Ethernet interface is connected directly to **Port 4** on the m
 | **VLAN Membership** | Untagged |
 | **PVID** | `20` |
 
-*Note: The Raspberry Pi does not process 802.1Q tags directly. The switch port configuration automatically places untagged frames from Port 2 into VLAN 20.*
+*Note: The Raspberry Pi does not process 802.1Q tags directly. The switch port configuration automatically places untagged frames from Port 4 into VLAN 20.*
 
 ### IP & Static Reservation
 | Setting | Value |
@@ -63,7 +104,7 @@ A DHCP static mapping was created under **Services → DHCP Server → SERVERS**
 
 ---
 
-## 3. Docker Engine Setup
+## 4. Docker Engine Setup
 
 ### Purpose
 Docker provides a standardized containerization engine to deploy and manage infrastructure applications in isolated environments.
@@ -71,30 +112,54 @@ Docker provides a standardized containerization engine to deploy and manage infr
 ### Installation Steps Executed
 1. Download the official Docker installation script:
 ```bash
-   curl -fsSL [https://get.docker.com](https://get.docker.com) -o get-docker.sh
+  curl -fsSL https://get.docker.com -o get-docker.sh
 ```
 2. Execute the installer script:
  ```bash
     sudo sh get-docker.sh
  ```  
 ### User Permissions
-Granted non-root Docker execution permissions to the primary user (`sergey`):
+The primary user (`sergey`) was added to the `docker` group to allow Docker commands to be executed without `sudo`.
 
     sudo usermod -aG docker $USER
     newgrp docker
+Membership was verified using:
+
+    groups
+
+The docker group was present in the user's group membership.
 
 ### Automatic Startup
- Configured the Docker system daemon to start automatically on system boot:
- 
+ Docker was configured to start automatically during system boot:
+ ```bash
     sudo systemctl enable --now docker
-
+```
+The Docker service configuration and current state were verified using:
+```bash
+    systemctl is-enabled docker
+    systemctl is-active docker
+```
+Verification returned:
+```text
+   enabled
+   active
+```
 ### Verification
-    docker version
-    docker compose version
+
+Docker Engine and Docker Compose installations were verified using:
+
+```bash
+docker --version
+docker compose version
+```
+ Component | Version |
+| :--- | :--- |
+| **Docker Engine** | `29.7.2` |
+| **Docker Compose** | `v5.4.0` |
 
 ---
 
-## 4. Container Services
+## 5. Container Services
 
 ### Portainer CE
 * **Purpose:** Web-based container management interface for monitoring containers, images, volumes, and stacks.
@@ -107,7 +172,7 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
 
 ---
 
-## 5. Docker Compose Deployment
+## 6. Docker Compose Deployment
 
 ### Directory Structure
 * **Stack Directory:** `~/docker/management/`
@@ -152,7 +217,7 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
 
 ---
 
-## 6. Deployed Services Summary
+## 7. Deployed Services Summary
 
 | Service | Container Name | Port | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -162,7 +227,7 @@ Granted non-root Docker execution permissions to the primary user (`sergey`):
 
 ---
 
-## 7. Verification Checklist
+## 8. Verification Checklist
 
 - [x] `rpi01` receives `10.0.20.10` via pfSense DHCP.
 - [x] Default gateway is reachable at `10.0.20.1`.
