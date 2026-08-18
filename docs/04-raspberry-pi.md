@@ -24,7 +24,7 @@ The Raspberry Pi provides a low-power, always-on platform for essential infrastr
 * **Infrastructure Monitoring:** Continuous availability monitoring for network devices and hosts.
 * **Web-Based Docker Management:** Graphical interface for container administration.
 * **Low-Power, Always-On Host:** Remains online when primary hypervisors (`hv01`) or larger servers undergo maintenance.
-* **Network Isolation:** Separates infrastructure management services from workstation and IoT subnets at Layer 2.
+* * **Network Segmentation:** Places infrastructure services on the dedicated VLAN 20 (SERVERS), providing Layer 2 separation from other VLANs. Inter-VLAN access is controlled by pfSense.
 
 ---
 ## 2. Raspberry Pi OS Installation
@@ -58,12 +58,14 @@ cat /etc/os-release
 uname -m
 ```
 The system reported:
+
 | Setting | Value |
 | :--- | :--- |
 | Operating System | Raspberry Pi OS |
 | Debian Base | Debian GNU/Linux 13 (Trixie) |
 | Architecture | aarch64 (64-bit ARM) |
 | Hostname | rpi01 |
+
 ### Remote Access Verification
 SSH access to the Raspberry Pi was tested successfully:
 ```bash
@@ -122,7 +124,7 @@ Docker provides a standardized containerization engine to deploy and manage infr
 The primary user (`sergey`) was added to the `docker` group to allow Docker commands to be executed without `sudo`.
 
     sudo usermod -aG docker $USER
-    newgrp docker
+newgrp docker
 Membership was verified using:
 
     groups
