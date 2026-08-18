@@ -29,10 +29,46 @@ pfSense is the central firewall, router, and security gateway for the Enterprise
 | **MGMT Address** | `10.0.10.1/24` (VLAN 10) |
 
 ## Base & Interface Setup
+### Physical Installation Requirements
+
+The initial pfSense installation and console configuration were completed directly on the firewall mini PC.
+
+Required equipment:
+
+* Monitor connected to the mini PC
+* USB keyboard connected to the mini PC
+* pfSense installation media
+* Network cables for WAN and LAN
+
+The monitor and keyboard were required to:
+
+* Install pfSense
+* View the console menu
+* Assign physical network interfaces
+* Configure the initial LAN address
+* Confirm that pfSense started successfully
+
+After the LAN interface and WebGUI were configured, most administration could be completed remotely through the pfSense WebGUI.
 
 ### Initial Interface Assignment
-* **WAN Interface:** `igc0` (Connected to ISP Router)
-* **LAN Interface:** `igc1` (Connected to Switch Port 8)
+
+During the initial console setup, the physical interfaces were assigned as follows:
+
+| pfSense Interface | Physical Interface | Purpose                                               |
+| ----------------- | ------------------ | ----------------------------------------------------- |
+| WAN               | igc0               | Connection to the upstream ISP router                 |
+| LAN               | igc1               | Connection to the internal network and managed switch |
+
+The pfSense console also provided the option to configure additional optional interfaces.
+
+Optional interfaces were not assigned during the initial installation. They can be added later if dedicated physical ports are needed for services such as:
+
+* Separate management network
+* Dedicated server network
+* Wireless access point
+* DMZ
+* High-availability synchronization
+* Additional isolated networks
 
 ### WAN Configuration
 | Setting | Value |
@@ -58,7 +94,7 @@ pfSense is the central firewall, router, and security gateway for the Enterprise
 | **IPv6** | Disabled |
 
 ### Assigned VLAN Interfaces
-| Interface | Parent | Tag | Static Gateway IP | Subnet |
+| Interface | Parent | Tag | Interface IP | Subnet |
 | :--- | :--- | :---: | :--- | :--- |
 | **MGMT** | `igc1` | `10` | `10.0.10.1` | `/24` |
 | **SERVERS** | `igc1` | `20` | `10.0.20.1` | `/24` |
