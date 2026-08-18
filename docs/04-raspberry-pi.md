@@ -164,13 +164,40 @@ docker compose version
 ## 5. Container Services
 
 ### Portainer CE
-* **Purpose:** Web-based container management interface for monitoring containers, images, volumes, and stacks.
+* **Purpose:** Web-based container management interface for managing containers, images, volumes, and stacks.
 * **Primary URL:** `https://10.0.20.10:9443`
 * **HTTP Fallback URL:** `http://10.0.20.10:9000`
+* **Container:** `portainer`
+* **Docker Compose Project:** `management`
+* **Persistent Volume:** `management_portainer_data`
+* **Status:** Running
+
+The initial administrator account was configured through the Portainer Web UI.
+
+The local Docker environment was verified as connected. Portainer successfully detects and displays the containers running on `rpi01`, including Portainer and Uptime Kuma.
 
 ### Uptime Kuma
-* **Purpose:** Infrastructure availability monitoring utilizing HTTP/S, ICMP Ping, and TCP port checks.
+* **Purpose:** Infrastructure and service availability monitoring using HTTP/S and ICMP Ping checks.
 * **Management URL:** `http://10.0.20.10:3001`
+* **Container:** `uptime-kuma`
+* **Docker Compose Project:** `management`
+* **Persistent Volume:** `management_uptime-kuma-data`
+* **Status:** Running (healthy)
+
+The initial administrator account was configured through the Uptime Kuma Web UI.
+
+#### Configured Monitors
+
+| Monitor | Type | Target | Interval |
+| :--- | :--- | :--- | :--- |
+| `fw01` | Ping | `10.0.20.1` | 60 seconds |
+| `rpi01` | Ping | `10.0.20.10` | 60 seconds |
+| `Portainer - rpi01` | HTTP(S) | `https://10.0.20.10:9443` | 60 seconds |
+| `Uptime Kuma - rpi01` | HTTP(S) | `http://10.0.20.10:3001` | 60 seconds |
+
+The Portainer monitor is configured to ignore TLS certificate errors because Portainer currently uses a self-signed certificate.
+
+All four monitors were verified as **Up**.
 
 ---
 
@@ -264,3 +291,11 @@ The following persistent volumes are present:
 - [x] `uptime-kuma` container status is reported as **Up**.
 - [x] Portainer Web UI opens successfully via browser.
 - [x] Uptime Kuma Web UI opens successfully via browser.
+- [x]  Portainer initial administrator account configured.
+- [x] Portainer local Docker environment connected and verified.
+- [x] Uptime Kuma initial administrator account configured.
+- [x] `fw01` availability monitored using ICMP Ping.
+- [x] `rpi01` availability monitored using ICMP Ping.
+- [x] Portainer availability monitored using HTTPS.
+- [x] Uptime Kuma availability monitored using HTTP.
+- [x] All configured Uptime Kuma monitors report **Up**.
