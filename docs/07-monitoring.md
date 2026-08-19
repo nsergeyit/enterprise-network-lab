@@ -28,6 +28,46 @@ Portainer monitoring is configured to accept its current self-signed TLS certifi
 
 All configured monitors were verified as operational.
 
+### Gmail Notification Configuration
+
+Uptime Kuma notification settings are accessed from:
+
+**Settings → Notifications → Setup Notification**
+
+A new **Email (SMTP)** notification was created with the friendly name `Gmail Alerts`.
+
+| Setting | Value |
+| :--- | :--- |
+| Notification Type | Email (SMTP) |
+| Friendly Name | `Gmail Alerts` |
+| SMTP Hostname | `smtp.gmail.com` |
+| SMTP Port | `587` |
+| Security | STARTTLS |
+| Ignore TLS Error | Disabled |
+| Username | Monitoring Gmail account |
+| Password | Google App Password — not documented |
+| From Email | Monitoring Gmail account |
+| To Email | Monitoring Gmail account |
+| CC | Not configured |
+| BCC | Not configured |
+| DKIM | Not configured |
+| Custom Subject | Not configured |
+
+#### Assigning Notifications to Monitors
+
+Notification settings for each monitor are configured from:
+
+**Dashboard → Select Monitor → Edit → Notifications**
+
+`Gmail Alerts` was enabled for:
+
+- `fw01`
+- `rpi01`
+- `Portainer - rpi01`
+- `Uptime Kuma - rpi01`
+
+After making the change, the monitor configuration was saved.
+
 ## Prometheus
 * **Purpose:** Metrics collection and time-series storage for infrastructure monitoring.
 * **Management URL:** `http://10.0.20.10:9090`
