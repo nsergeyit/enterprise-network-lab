@@ -1,3 +1,7 @@
+# Monitoring
+
+The Enterprise Home Lab uses Uptime Kuma, Prometheus, Node Exporter, and Grafana to provide service availability monitoring and system performance monitoring.
+
 ## Uptime Kuma
 
 Uptime Kuma provides availability monitoring for infrastructure devices and web services.
@@ -24,7 +28,7 @@ Portainer monitoring is configured to accept its current self-signed TLS certifi
 
 All configured monitors were verified as operational.
 
-### Prometheus
+## Prometheus
 * **Purpose:** Metrics collection and time-series storage for infrastructure monitoring.
 * **Management URL:** `http://10.0.20.10:9090`
 * **Container:** `prometheus`
@@ -39,7 +43,7 @@ Prometheus collects its own metrics and Linux host metrics from Node Exporter.
 
 The `prometheus` and `rpi01` targets were verified as **UP**.
 
-### Node Exporter
+## Node Exporter
 * **Purpose:** Exposes Linux host metrics from `rpi01` to Prometheus.
 * **Metrics Port:** `9100`
 * **Container:** `node-exporter`
@@ -50,7 +54,7 @@ Node Exporter provides host metrics including CPU, memory, swap, filesystem, net
 
 The container is configured to expose the `rpi01` host filesystem read-only for host-level monitoring.
 
-### Grafana
+## Grafana
 * **Purpose:** Visualization and dashboard platform for Prometheus metrics.
 * **Management URL:** `http://10.0.20.10:3000`
 * **Container:** `grafana`
@@ -63,3 +67,16 @@ The container is configured to expose the `rpi01` host filesystem read-only for 
 Grafana was connected to Prometheus and the data source was successfully tested.
 
 The Node Exporter Full dashboard was imported and verified to display live `rpi01` CPU, memory, swap, filesystem, network, and uptime metrics.
+
+## Resource Verification
+
+After deployment of the monitoring stack, `rpi01` resource usage was verified.
+
+- **Available System RAM:** 905 MiB
+- **Swap:** 904 MiB
+- **Prometheus Retention:** 7 days
+- **Prometheus Storage Limit:** 1 GB
+- **System Load:** Low during verification
+- **CPU Temperature:** 56.9°C
+
+The monitoring stack was confirmed operational without sustained CPU or swap activity.
